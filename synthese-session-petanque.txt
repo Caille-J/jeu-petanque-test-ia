@@ -1,0 +1,73 @@
+SYNTHÈSE DE SESSION — JEU DE PÉTANQUE NAVIGATEUR
+==================================================
+Date : 11/12/2026 · Dépôt : github.com/Caille-J/jeu-petanque-test-ia
+
+RÉSUMÉ EXÉCUTIF
+---------------
+- Un jeu de pétanque navigateur complet (solo vs IA ou 2 c. 2, pointer/tirer
+  à la souris, 4 terrains aux pentes/surfaces distinctes, victoire à 13 points)
+  a été développé, testé et déployé.
+- En ligne : https://caille-j.github.io/jeu-petanque-test-ia/
+  via GitHub Pages (source : branche main, racine).
+- Code poussé sur main : jeu statique à la racine + app Mistral dans apps/api/.
+- Déploiement Mistral Apps écarté (plan non compatible, et non souhaité).
+- La clé API Mistral partagée pendant la session a été révoquée (fait).
+
+DÉCISIONS PRISES
+----------------
+1. Jeu 100 % statique (HTML/CSS/JS, canvas 2D, physique maison).
+   Justification : aucun backend nécessaire ; testable en Node via harnais.
+2. Tests systématiques :
+   - test.js  : 44 assertions (physique, collisions, score)
+   - smoke.js : parties complètes simulées (solo et quad, DOM simulé)
+   Justification : pas de navigateur dans le sandbox ; le DOM simulé a
+   détecté un vrai bug (cochonnet jamais lancé après refactor).
+3. Livraison via GitHub Pages plutôt que Mistral Apps.
+   Justification : plan Mistral sans accès Apps ; le jeu n'a pas de backend.
+4. Jeu placé à la racine de main (+ .nojekyll).
+   Justification : Pages configuré sur « main / » (vérifié par API) ;
+   évite de dépendre de la branche gh-pages.
+5. Workflow Actions Pages retiré.
+   Justification : la source Pages est « legacy » (branche) ; le workflow
+   échouait systématiquement.
+6. Dépôt public : validé par le propriétaire.
+
+ACTIONS À MENER
+---------------
+| Action                                    | Responsable | Échéance   |
+|-------------------------------------------|-------------|------------|
+| Vérifier le jeu en conditions réelles     | Caille-J    | À définir  |
+| (souris, 2 joueurs à 4) et remonter tout  |             |            |
+| déséquilibre (l'IA a battu le « joueur    |             |            |
+| test » 14-1 : niveau à calibrer ?)        |             |            |
+
+Rien d'autre de bloquant ici.
+
+QUESTIONS OUVERTES
+------------------
+- Bloquant : aucun.
+- Important : équilibrage de l'IA (niveau actuel fort) — non tranché.
+- Pour info : aucune.
+
+CE QUI A ÉTÉ ÉCARTÉ (à ne pas reproposer)
+-----------------------------------------
+- Connexion « mistral login » navigateur : impossible depuis le sandbox
+  (callback OAuth sur 127.0.0.1 local) → clé API à la place (révoquée depuis).
+- Déploiement Mistral Apps : écarté définitivement (plan non compatible,
+  et non souhaité). Le scaffold dans apps/api/ reste en place si besoin futur.
+- github_app_push_files / création de dépôt via intégration : bloqués par la
+  politique de l'intégration → push git standard après ajout du dépôt aux
+  accès de l'App GitHub.
+- Branche gh-pages comme source de publication : supprimée par erreur puis
+  re-poussée, mais la source Pages est restée sur main — le site est servi
+  depuis la racine de main.
+
+PROCHAINES ÉTAPES
+-----------------
+- Toute poussée sur main redéploie le site automatiquement (~30 s, workflow
+  « pages-build-deployment »).
+- Environnement de reprise :
+  - /workspace/app-src  : clone complet (app Mistral + jeu)
+  - /workspace/petanque : fichiers du jeu seuls
+  - Commandes : node test.js · node smoke.js · SMOKE_MODE=quad node smoke.js
+- Déploiement local (optionnel) : mistral dev depuis /workspace/app-src.
