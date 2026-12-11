@@ -4,6 +4,8 @@ Petit jeu de pétanque jouable à la souris, déployé comme Mistral App (module
 
 ## Jouer
 
+**En ligne : https://caille-j.github.io/jeu-petanque-test-ia/**
+
 - **Visez** avec la souris, **maintenez le clic gauche** pour charger la puissance, **relâchez** pour lancer.
 - **Pointer** (placement près du cochonnet) ou **Tirer** (déloger l'adversaire) : boutons en haut à droite ou clic droit.
 - **Mode solo** : vous contre l'IA (3 boules chacun). **Mode à quatre** : 2 contre 2, chacun son tour sur la même souris (3 boules par joueur).
