@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pétanque — le jeu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="court"></canvas>
+
+  <header id="hud" class="hidden">
+    <div id="hudLeft">
+      <span id="hudCourt"></span>
+      <span id="hudMene" class="mene"></span>
+    </div>
+    <div id="hudCenter">
+      <div class="scorebox t0">
+        <span class="tname" id="name0"></span>
+        <span class="sdots" id="dots0"></span>
+        <span class="score" id="score0">0</span>
+      </div>
+      <div class="vs">/</div>
+      <div class="scorebox t1">
+        <span class="tname" id="name1"></span>
+        <span class="sdots" id="dots1"></span>
+        <span class="score" id="score1">0</span>
+      </div>
+    </div>
+    <div id="hudRight">
+      <button id="btnPointer" class="kind active">Pointer</button>
+      <button id="btnTirer" class="kind">Tirer</button>
+    </div>
+  </header>
+
+  <div id="message" class="hidden"></div>
+
+  <div id="gauge" class="hidden">
+    <div id="gaugeBar"><div id="gaugeFill"></div></div>
+    <span id="gaugeLabel"></span>
+  </div>
+
+  <div id="menu" class="overlay">
+    <div class="panel menuPanel">
+      <h1>Pétanque</h1>
+      <p class="tagline">Visez à la souris, maintenez le clic pour charger, relâchez pour lancer.</p>
+
+      <h2>Mode de jeu</h2>
+      <div id="modeButtons">
+        <button class="modeBtn active" data-mode="solo">Seul — vous contre l'IA<br><small>3 boules chacun</small></button>
+        <button class="modeBtn" data-mode="quad">À quatre — 2 contre 2<br><small>Chacun son tour, à la même souris</small></button>
+      </div>
+
+      <h2>Terrain</h2>
+      <div id="terrainCards"></div>
+
+      <button id="btnPlay" class="primary">Jouer — première équipe à 13 points</button>
+
+      <details class="rules">
+        <summary>Règles rappelées</summary>
+        <p>
+          Chaque mène, on lance d'abord le cochonnet depuis le cercle. Les équipes jouent
+          alternativement : c'est toujours l'équipe qui <em>ne tient pas le point</em> qui joue.
+          <strong>Pointer</strong> place une boule près du cochonnet, <strong>tirer</strong> déloge
+          les boules adverses (clic droit ou boutons pour changer). Une boule qui sort du terrain
+          est morte ; si le cochonnet sort, la mène est nulle. En fin de mène, l'équipe la plus
+          proche du cochonnet marque autant de points qu'elle a de boules mieux placées que la
+          meilleure boule adverse. Premier à 13 points.
+        </p>
+      </details>
+    </div>
+  </div>
+
+  <div id="meneEnd" class="overlay hidden">
+    <div class="panel">
+      <h2 id="meneTitle"></h2>
+      <p id="meneDetail"></p>
+      <button id="btnNext" class="primary">Mène suivante</button>
+    </div>
+  </div>
+
+  <div id="gameOver" class="overlay hidden">
+    <div class="panel">
+      <h2 id="goTitle"></h2>
+      <p>La partie est terminée.</p>
+      <button id="btnReplay" class="primary">Rejouer</button>
+      <button id="btnMenu">Retour au menu</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
